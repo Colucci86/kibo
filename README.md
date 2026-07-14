@@ -56,17 +56,57 @@ npm run dev
 
 Abrí [http://localhost:5173](http://localhost:5173). Las llamadas a `/api` se proxifican a `http://localhost:3001`.
 
-### Probar PWA (service worker)
+## Usar en el celular (misma Wi‑Fi)
 
-El service worker se genera en el build de producción:
+1. En la PC, levantá backend y frontend:
+
+```bash
+# Terminal 1
+cd backend
+npm run dev
+
+# Terminal 2
+cd frontend
+npm run dev:phone
+```
+
+2. Anotá la IP de tu PC (en Windows: `ipconfig` → IPv4, algo como `192.168.1.42`). Vite también la muestra al arrancar como `Network: http://192.168.x.x:5173/`.
+
+3. En el celular (misma Wi‑Fi), abrí:
+
+`http://TU_IP:5173`
+
+Ejemplo: `http://192.168.1.42:5173`
+
+4. **Instalar en la pantalla de inicio**
+   - **iPhone (Safari):** Compartir → “Agregar a pantalla de inicio”.
+   - **Android (Chrome):** menú ⋮ → “Instalar app” / “Agregar a la pantalla de inicio”.
+
+> Tip: si Android no ofrece instalar, usá el modo producción con HTTPS local (ver abajo) o al menos `npm run build` + `npm run preview:phone` en la PC.
+
+### Modo “como app” (recomendado en el celu)
+
+Con el backend corriendo:
 
 ```bash
 cd frontend
 npm run build
-npm run preview
+npm run preview:phone
 ```
 
-Abrí la URL de preview y, en Chrome DevTools → Application, verificá el manifest y el service worker. En mobile/desktop podés usar “Instalar app” / “Add to Home Screen”.
+Abrí en el celular `http://TU_IP:4173` e instalá desde el navegador.
+
+Si querés HTTPS (mejor para instalar PWA en Android) con el PC encendido:
+
+```bash
+npx cloudflared tunnel --url http://localhost:4173
+```
+
+Usá la URL `https://....trycloudflare.com` que imprima en el celular.
+
+### Firewall
+
+Si el celular no carga, permití Node.js / puertos **5173**, **4173** y **3001** en el Firewall de Windows (red privada).
 
 ## Stack
 

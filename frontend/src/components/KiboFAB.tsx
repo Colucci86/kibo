@@ -18,7 +18,10 @@ export function KiboFAB({
       sx={{
         position: 'fixed',
         right: { xs: 20, md: 32 },
-        bottom: { xs: 88, md: 32 },
+        bottom: {
+          xs: 'calc(88px + env(safe-area-inset-bottom))',
+          md: 32,
+        },
         zIndex: (theme) => theme.zIndex.speedDial,
         ...sx,
       }}

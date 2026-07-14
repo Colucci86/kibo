@@ -16,7 +16,12 @@ export function KiboSnackbar() {
         close()
       }}
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      sx={{ bottom: { xs: 96, md: 24 } }}
+      sx={{
+        bottom: {
+          xs: 'calc(96px + env(safe-area-inset-bottom))',
+          md: 24,
+        },
+      }}
     >
       <Alert
         onClose={close}

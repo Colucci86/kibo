@@ -45,6 +45,7 @@ export function BottomNav() {
         borderRadius: '16px 16px 0 0',
         overflow: 'hidden',
         zIndex: (theme) => theme.zIndex.appBar,
+        pb: 'env(safe-area-inset-bottom)',
       }}
     >
       <BottomNavigation
@@ -55,6 +56,11 @@ export function BottomNav() {
         }}
         sx={{
           bgcolor: 'background.paper',
+          minHeight: 64,
+          '& .MuiBottomNavigationAction-root': {
+            minWidth: 0,
+            py: 1,
+          },
           '& .Mui-selected': {
             color: ACTIVE_COLORS[current?.id ?? 'ingresos'],
           },

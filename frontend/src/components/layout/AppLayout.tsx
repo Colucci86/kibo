@@ -27,7 +27,10 @@ export function AppLayout() {
             flexGrow: 1,
             width: { md: `calc(100% - ${sidebarWidth}px)` },
             minHeight: '100vh',
-            pb: { xs: 10, md: 4 },
+            pb: {
+              xs: 'calc(88px + env(safe-area-inset-bottom))',
+              md: 4,
+            },
             transition: 'width 0.2s ease',
           }}
         >
