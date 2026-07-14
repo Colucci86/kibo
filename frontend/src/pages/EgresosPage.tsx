@@ -23,6 +23,7 @@ import {
 } from '../components/StateBlocks'
 import { useAsyncResource } from '../hooks/useAsyncResource'
 import { useUiStore } from '../store/uiStore'
+import { useToastStore } from '../store/toastStore'
 import { kiboColors } from '../theme/palette'
 import { listVariants, itemVariants, bannerVariants } from '../animations/pageVariants'
 import type { Egreso, EgresoInput } from '../types/api'
@@ -39,6 +40,7 @@ import {
 
 export function EgresosPage() {
   const mes = useUiStore((s) => s.mesSeleccionado)
+  const toast = useToastStore()
   const [categoria, setCategoria] = useState<CategoriaEgreso | ''>('')
 
   const { data, loading, error, reload } = useAsyncResource(
@@ -69,12 +71,16 @@ export function EgresosPage() {
     try {
       if (editing) {
         await updateEgreso(editing.id, payload)
+        toast.success('Egreso actualizado')
       } else {
         await createEgreso(payload)
+        toast.success('Egreso registrado')
       }
       setModalOpen(false)
       setEditing(null)
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo guardar el egreso')
     } finally {
       setSubmitting(false)
     }
@@ -86,7 +92,10 @@ export function EgresosPage() {
     try {
       await deleteEgreso(deleting.id)
       setDeleting(null)
+      toast.success('Egreso eliminado')
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo eliminar')
     } finally {
       setSubmitting(false)
     }

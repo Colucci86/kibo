@@ -17,6 +17,7 @@ import {
 } from '../components/StateBlocks'
 import { useAsyncResource } from '../hooks/useAsyncResource'
 import { useUiStore } from '../store/uiStore'
+import { useToastStore } from '../store/toastStore'
 import { kiboColors } from '../theme/palette'
 import { listVariants, itemVariants, bannerVariants } from '../animations/pageVariants'
 import type { Ingreso, IngresoInput } from '../types/api'
@@ -29,6 +30,7 @@ import {
 
 export function IngresosPage() {
   const mes = useUiStore((s) => s.mesSeleccionado)
+  const toast = useToastStore()
   const [filtroMedio, setFiltroMedio] = useState<'todos' | 'virtual' | 'efectivo'>('todos')
   
   const { data, loading, error, reload } = useAsyncResource(
@@ -70,12 +72,16 @@ export function IngresosPage() {
     try {
       if (editing) {
         await updateIngreso(editing.id, payload)
+        toast.success('Ingreso actualizado')
       } else {
         await createIngreso(payload)
+        toast.success('Ingreso registrado')
       }
       setModalOpen(false)
       setEditing(null)
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo guardar el ingreso')
     } finally {
       setSubmitting(false)
     }
@@ -87,7 +93,10 @@ export function IngresosPage() {
     try {
       await deleteIngreso(deleting.id)
       setDeleting(null)
+      toast.success('Ingreso eliminado')
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo eliminar')
     } finally {
       setSubmitting(false)
     }
@@ -114,9 +123,12 @@ export function IngresosPage() {
         medioPago: item.medioPago,
         diezPorCientoGuardado: nuevoEstado,
       })
+      toast.success(
+        nuevoEstado ? '10% apartado como ahorro' : 'Ahorro del 10% desmarcado',
+      )
       await reload()
     } catch (err) {
-      console.error("Error al actualizar ahorro:", err)
+      toast.error(err instanceof Error ? err.message : 'No se pudo actualizar el ahorro')
     }
   }
 

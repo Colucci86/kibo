@@ -21,6 +21,7 @@ import {
   TotalBanner,
 } from '../components/StateBlocks'
 import { useAsyncResource } from '../hooks/useAsyncResource'
+import { useToastStore } from '../store/toastStore'
 import { kiboColors } from '../theme/palette'
 import type { GastoFijo, GastoFijoInput } from '../types/api'
 import {
@@ -32,6 +33,7 @@ import {
 } from '../services/gastosFijos'
 
 export function GastosFijosPage() {
+  const toast = useToastStore()
   const { data, loading, error, reload } = useAsyncResource(
     () => listGastosFijos(),
     [],
@@ -62,12 +64,16 @@ export function GastosFijosPage() {
     try {
       if (editing) {
         await updateGastoFijo(editing.id, payload)
+        toast.success('Gasto fijo actualizado')
       } else {
         await createGastoFijo(payload)
+        toast.success('Gasto fijo creado')
       }
       setModalOpen(false)
       setEditing(null)
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo guardar')
     } finally {
       setSubmitting(false)
     }
@@ -79,7 +85,10 @@ export function GastosFijosPage() {
     try {
       await deleteGastoFijo(deleting.id)
       setDeleting(null)
+      toast.success('Gasto fijo eliminado')
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo eliminar')
     } finally {
       setSubmitting(false)
     }
@@ -88,8 +97,15 @@ export function GastosFijosPage() {
   async function handleToggle(item: GastoFijo) {
     setTogglingId(item.id)
     try {
-      await togglePagarGastoFijo(item.id)
+      const updated = await togglePagarGastoFijo(item.id)
+      toast.success(
+        updated.pagadoEsteMes
+          ? `${item.nombre} marcado como pagado`
+          : `${item.nombre} marcado como pendiente`,
+      )
       await reload()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'No se pudo actualizar el pago')
     } finally {
       setTogglingId(null)
     }

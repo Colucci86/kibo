@@ -1,22 +1,48 @@
-import { Box, Divider, LinearProgress, Stack, Typography } from '@mui/material'
+import { lazy, Suspense } from 'react'
+import {
+  Box,
+  CircularProgress,
+  Divider,
+  LinearProgress,
+  Stack,
+  Typography,
+} from '@mui/material'
 import { Insights } from '@mui/icons-material'
 import { motion, type Variants } from 'framer-motion'
 import { PageHeader } from '../components/PageHeader'
 import { KiboCard } from '../components/KiboCard'
 import { MontoDisplay } from '../components/MontoDisplay'
-import { IngresosEgresosChart } from '../components/charts/IngresosEgresosChart'
-import { CategoriasPieChart } from '../components/charts/CategoriasPieChart'
 import {
   EmptyBlock,
   ErrorBlock,
   LoadingBlock,
 } from '../components/StateBlocks'
+
+const IngresosEgresosChart = lazy(() =>
+  import('../components/charts/IngresosEgresosChart').then((m) => ({
+    default: m.IngresosEgresosChart,
+  })),
+)
+const CategoriasPieChart = lazy(() =>
+  import('../components/charts/CategoriasPieChart').then((m) => ({
+    default: m.CategoriasPieChart,
+  })),
+)
+
 import { useAsyncResource } from '../hooks/useAsyncResource'
 import { useUiStore } from '../store/uiStore'
 import { getResumen } from '../services/resumen'
 import { kiboColors } from '../theme/palette'
 import { formatMesLargo } from '../utils/formatFecha'
 import { shiftMes } from '../utils/mes'
+
+function ChartFallback() {
+  return (
+    <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+      <CircularProgress size={28} />
+    </Box>
+  )
+}
 
 // Variantes de animación para cards individuales
 const cardVariants: Variants = {
@@ -169,7 +195,9 @@ export function ResumenPage() {
               <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2 }}>
                 Comparando {formatMesLargo(mesPrevio)} → {formatMesLargo(mes)}
               </Typography>
-              <IngresosEgresosChart data={barData} />
+              <Suspense fallback={<ChartFallback />}>
+                <IngresosEgresosChart data={barData} />
+              </Suspense>
               {/* Leyenda manual */}
               <Box sx={{ display: 'flex', gap: 3, mt: 1.5, justifyContent: 'center' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
@@ -191,7 +219,9 @@ export function ResumenPage() {
                 <Typography variant="subtitle1" gutterBottom fontWeight={600}>
                   Gastos por categoría
                 </Typography>
-                <CategoriasPieChart data={data.egresosPorCategoria} />
+                <Suspense fallback={<ChartFallback />}>
+                  <CategoriasPieChart data={data.egresosPorCategoria} />
+                </Suspense>
               </KiboCard>
             </motion.div>
           )}
