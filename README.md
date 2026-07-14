@@ -56,6 +56,18 @@ npm run dev
 
 Abrí [http://localhost:5173](http://localhost:5173). Las llamadas a `/api` se proxifican a `http://localhost:3001`.
 
+### Probar PWA (service worker)
+
+El service worker se genera en el build de producción:
+
+```bash
+cd frontend
+npm run build
+npm run preview
+```
+
+Abrí la URL de preview y, en Chrome DevTools → Application, verificá el manifest y el service worker. En mobile/desktop podés usar “Instalar app” / “Add to Home Screen”.
+
 ## Stack
 
 | Capa | Tecnología |
@@ -71,4 +83,4 @@ Abrí [http://localhost:5173](http://localhost:5173). Las llamadas a `/api` se p
 2. **Fase 2** — Backend completo (CRUD + resumen) ✅
 3. **Fase 3** — Frontend base (tema, router, layout) ✅
 4. **Fase 4** — Pantallas funcionales ✅
-5. **Fase 5** — Polish (animaciones, dark mode, PWA)
+5. **Fase 5** — Polish (animaciones, dark mode, PWA) ✅

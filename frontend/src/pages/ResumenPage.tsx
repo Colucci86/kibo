@@ -1,6 +1,6 @@
 import { Box, Divider, LinearProgress, Stack, Typography } from '@mui/material'
 import { Insights } from '@mui/icons-material'
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import { PageHeader } from '../components/PageHeader'
 import { KiboCard } from '../components/KiboCard'
 import { MontoDisplay } from '../components/MontoDisplay'
@@ -19,12 +19,12 @@ import { formatMesLargo } from '../utils/formatFecha'
 import { shiftMes } from '../utils/mes'
 
 // Variantes de animación para cards individuales
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: 'easeOut', delay: i * 0.07 },
+    transition: { duration: 0.35, ease: 'easeOut' as const, delay: i * 0.07 },
   }),
 }
 

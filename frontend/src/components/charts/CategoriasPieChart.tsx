@@ -82,7 +82,11 @@ export function CategoriasPieChart({ data }: CategoriasPieChartProps) {
             content={(props) => (
               <KiboPieTooltip
                 active={props.active}
-                payload={props.payload as { name: string; value: number }[]}
+                payload={
+                  props.payload as unknown as
+                    | { name: string; value: number }[]
+                    | undefined
+                }
               />
             )}
           />

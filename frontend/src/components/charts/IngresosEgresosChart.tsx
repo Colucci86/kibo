@@ -93,8 +93,12 @@ export function IngresosEgresosChart({ data }: IngresosEgresosChartProps) {
           content={(props) => (
             <KiboTooltip
               active={props.active}
-              payload={props.payload as { name: string; value: number; color: string }[]}
-              label={props.label as string}
+              payload={
+                props.payload as unknown as
+                  | { name: string; value: number; color: string }[]
+                  | undefined
+              }
+              label={typeof props.label === 'string' ? props.label : undefined}
             />
           )}
           cursor={{ fill: `${theme.palette.primary.main}08` }}
