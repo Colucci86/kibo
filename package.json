@@ -1,0 +1,15 @@
+{
+  "name": "kibo",
+  "private": true,
+  "description": "KIBO — Kakeibo personal (monorepo)",
+  "scripts": {
+    "dev:db": "docker compose up -d db",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev:phone",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate",
+    "prisma:deploy": "npm --prefix backend exec prisma migrate deploy",
+    "prisma:seed": "npm --prefix backend run prisma:seed",
+    "start": "npm --prefix backend run start"
+  }
+}
